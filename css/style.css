@@ -1,0 +1,867 @@
+/* ==========================================================================
+   CSS Variables & Design Tokens
+   ========================================================================== */
+:root {
+    --color-bg: #F8FAFC;
+    --color-ocean: #0284C7;
+    --color-ocean-hover: #0369a1;
+    --color-jade: #10B981;
+    --color-slate: #0F172A;
+    --color-muted: #475569;
+    
+    --color-blob-mint: #D1FAE5;
+    --color-blob-sky: #E0F2FE;
+    --color-blob-lilac: #F3E8FF;
+    
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    
+    --shadow-float: 0 20px 40px rgba(15, 23, 42, 0.06);
+    --shadow-heavy: 0 30px 60px rgba(15, 23, 42, 0.12);
+    
+    --radius-pill: 9999px;
+    --radius-card: 24px;
+    --radius-badge: 16px;
+    
+    --font-primary: 'Inter', sans-serif;
+    
+    --transition-smooth: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-bg);
+    color: var(--color-slate);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.mt-4 { margin-top: 1rem; }
+
+/* ==========================================================================
+   Animated Background Blobs
+   ========================================================================== */
+.blob-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(120px);
+    border-radius: 50%;
+    animation: floatBlob 20s infinite alternate ease-in-out;
+    opacity: 0.8;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--color-blob-mint);
+    top: -10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 800px;
+    height: 800px;
+    background: var(--color-blob-sky);
+    bottom: -20%;
+    right: -10%;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 500px;
+    height: 500px;
+    background: var(--color-blob-lilac);
+    top: 40%;
+    left: 40%;
+    animation-delay: -10s;
+}
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 100px) scale(1.1); }
+}
+
+/* ==========================================================================
+   Layout & Container
+   ========================================================================== */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--color-slate);
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-muted);
+    margin-bottom: 4rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================================================
+   UI Components (Glass & Buttons)
+   ========================================================================== */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-float);
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    transition: all var(--transition-smooth);
+    cursor: pointer;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--color-ocean);
+    color: white;
+    box-shadow: 0 8px 16px rgba(2, 132, 199, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-ocean-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(2, 132, 199, 0.3);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-ocean);
+    border: 2px solid var(--color-ocean);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-ocean);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* Pulse effect for main CTA */
+.pulse-btn {
+    position: relative;
+}
+.pulse-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.4);
+    animation: pulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulse {
+    to { box-shadow: 0 0 0 15px rgba(2, 132, 199, 0); }
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.glass-nav {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1200px;
+    z-index: 1000;
+    border-radius: var(--radius-pill);
+    transition: all 0.3s ease;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-float);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-img {
+    height: 56px; /* Slightly larger since it's a photo */
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-slate);
+    line-height: 1.2;
+}
+
+.brand-sub {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--color-slate);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-ocean);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background-color: var(--color-slate);
+    transition: 0.3s;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+#hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding-top: 12rem;
+    min-height: 100vh;
+}
+
+.micro-tag {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-slate);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.main-headline {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--color-slate), #334155);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content .sub-headline {
+    font-size: 1.125rem;
+    color: var(--color-muted);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.hero-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.image-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--shadow-heavy);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.05);
+}
+
+.floating-badge {
+    position: absolute;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-slate);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: levitate 4s infinite alternate ease-in-out;
+}
+
+.badge-a {
+    top: 10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.badge-b {
+    bottom: 20%;
+    left: -5%;
+    animation-delay: -1.5s;
+}
+
+.badge-c {
+    bottom: 10%;
+    right: -10%;
+    animation-delay: -3s;
+}
+
+@keyframes levitate {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+}
+
+/* ==========================================================================
+   Services Grid
+   ========================================================================== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.card {
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius-card);
+    transition: all var(--transition-smooth);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    background: white;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.treatments {
+    font-size: 0.875rem;
+    color: var(--color-ocean);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.card-copy {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Specialists & Clinic Environment
+   ========================================================================== */
+.specialists-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.specialist-card {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: all var(--transition-smooth);
+}
+
+.specialist-card:hover {
+    transform: translateY(-8px);
+}
+
+.doc-image-wrapper {
+    height: 350px;
+    overflow: hidden;
+}
+
+.doc-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doc-info {
+    padding: 2rem;
+}
+
+.doc-info h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.doc-title {
+    color: var(--color-ocean);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.doc-tag {
+    color: var(--color-muted);
+}
+
+#clinic-environment {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.clinic-content .section-subtitle {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.clinic-image-wrapper {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    padding: 1rem; /* frame effect */
+}
+
+.clinic-image {
+    border-radius: 16px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   Reviews Marquee
+   ========================================================================== */
+#reviews {
+    padding: 6rem 0;
+    overflow: hidden;
+}
+
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 2rem 0;
+}
+
+.marquee {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+}
+
+.marquee:hover {
+    animation-play-state: paused;
+}
+
+.review-card {
+    width: 400px;
+    padding: 2rem;
+    border-radius: var(--radius-card);
+    flex-shrink: 0;
+}
+
+.stars {
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.review-card p {
+    font-style: italic;
+    color: var(--color-slate);
+    margin-bottom: 1.5rem;
+}
+
+.reviewer {
+    font-weight: 700;
+    font-style: normal !important;
+    color: var(--color-ocean) !important;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 1rem)); } /* Shift by half since items are duplicated */
+}
+
+/* ==========================================================================
+   Contact & Map
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+.contact-info {
+    padding: 3rem 2rem;
+    border-radius: var(--radius-card);
+}
+
+.contact-info h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+}
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.5);
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-jade);
+    position: relative;
+}
+
+.status-dot.closed {
+    background-color: #EF4444; /* Red for closed */
+}
+
+.status-dot:not(.closed)::after {
+    content: '';
+    position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border-radius: 50%;
+    background-color: var(--color-jade);
+    opacity: 0.4;
+    animation: pulse 2s infinite;
+}
+
+.status-text {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.address-block p {
+    margin-bottom: 1rem;
+    color: var(--color-muted);
+}
+
+.plus-code {
+    font-family: monospace;
+    background: rgba(0,0,0,0.05);
+    padding: 0.5rem;
+    border-radius: 8px;
+    display: inline-block;
+    color: var(--color-slate) !important;
+}
+
+.map-container {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    min-height: 400px;
+    padding: 0.5rem; /* white frame */
+}
+
+.map-container iframe {
+    border-radius: calc(var(--radius-card) - 0.5rem);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+    margin-top: 4rem;
+    padding: 4rem 0 2rem;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.footer-brand h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a:hover {
+    color: var(--color-ocean);
+}
+
+.copyright {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 2rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+    #hero {
+        grid-template-columns: 1fr;
+        padding-top: 8rem;
+        text-align: center;
+    }
+    
+    .hero-content .sub-headline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero-ctas {
+        justify-content: center;
+    }
+    
+    .hero-visual {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .glass-nav {
+        border-radius: 0;
+        width: 100%;
+        top: 0;
+    }
+
+    .nav-links, .nav-container .btn {
+        display: none; /* Hide on mobile initially */
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    /* When menu is active */
+    .nav-active .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        padding: 2rem;
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-heavy);
+    }
+    
+    .nav-active .nav-container .btn {
+        display: inline-block;
+        margin-top: 1rem;
+        width: 100%;
+    }
+
+    .main-headline {
+        font-size: 2.5rem;
+    }
+    
+    .services-grid, .specialists-grid, #clinic-environment {
+        grid-template-columns: 1fr;
+    }
+    
+    #clinic-environment {
+        text-align: center;
+    }
+    
+    .floating-badge {
+        font-size: 0.75rem;
+        padding: 0.5rem 1rem;
+    }
+    
+    .badge-a { left: 0; }
+    .badge-c { right: 0; }
+    
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   Floating WhatsApp Button
+   ========================================================================== */
+.floating-whatsapp {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #25D366; /* WhatsApp Green */
+    color: white;
+    z-index: 1000;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: float-wa 3s ease-in-out infinite;
+}
+
+.floating-whatsapp svg {
+    fill: none; /* or white, depending on the SVG stroke */
+    stroke: white;
+}
+
+.floating-whatsapp:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+    background-color: #128C7E;
+}
+
+@keyframes float-wa {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@media (max-width: 768px) {
+    .floating-whatsapp {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 50px;
+        height: 50px;
+    }
+    .floating-whatsapp svg {
+        width: 24px;
+        height: 24px;
+    }
+}
